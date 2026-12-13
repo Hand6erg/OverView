@@ -1,0 +1,25 @@
+﻿name: ðŸž Bug
+description: Something doesn't work as it should
+labels: ["bug", "ready"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Danish is fine.
+      placeholder: E.g. "The training tile still shows yesterday's numbers."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+  - type: input
+    id: device
+    attributes:
+      label: Device / browser
+      placeholder: E.g. Raspberry Pi, Chromium
+  - type: textarea
+    id: images
+    attributes:
+      label: Screenshot (optional)
