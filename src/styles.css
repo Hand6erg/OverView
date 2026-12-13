@@ -54,3 +54,17 @@ body { overflow: hidden; cursor: none; }
 .clock-date { font-size: 1.5rem; color: var(--muted); margin-top: 8px; }
 
 .placeholder { justify-content: center; align-items: center; text-align: center; }
+
+/* Training tile */
+.training { gap: 20px; }
+.training.stale { opacity: 0.55; }
+.big-stat { display: flex; flex-direction: column; gap: 4px; }
+.big-number { font-size: 5rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.of-goal { font-size: 2.5rem; color: var(--muted); font-weight: 600; }
+.bar { height: 14px; border-radius: 7px; background: var(--line); overflow: hidden; }
+.bar-fill { height: 100%; background: var(--accent); border-radius: 7px; }
+.facts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; font-size: 1.25rem; }
+.facts li { display: flex; flex-direction: column; gap: 2px; }
+.fact-label { font-size: 0.9rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.change { color: var(--ok); }
+.updated { margin: auto 0 0; font-size: 0.95rem; }

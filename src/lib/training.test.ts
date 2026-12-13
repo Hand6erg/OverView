@@ -8,6 +8,10 @@ import {
   readSavedSource,
   sourceToSave,
   TRAINING_ERRORS,
+  formatDay,
+  formatKg,
+  formatKgChange,
+  weekProgress,
 } from './logic';
 import { fetchTraining } from './sources/training';
 import type { TrainingOverview } from './types';
@@ -86,5 +90,29 @@ describe('keeping the last good data', () => {
     for (const raw of [null, '', '{', '{"data":{"x":1},"updatedAt":1}', '{"data":null}']) {
       expect(readSavedSource(raw, isTrainingOverview)).toEqual(emptySource());
     }
+  });
+});
+
+describe('training text on the tile', () => {
+  const now = new Date(2026, 11, 13, 21);
+  it('formats kilos the Danish way', () => {
+    expect(formatKg(102.5)).toBe('102,5 kg');
+    expect(formatKg(18250)).toBe('18.250 kg');
+    expect(formatKgChange(2.5)).toBe('+2,5 kg');
+    expect(formatKgChange(-5)).toBe('−5 kg');
+    expect(formatKgChange(0.01)).toBe('±0 kg');
+  });
+
+  it('names the day of the last workout', () => {
+    expect(formatDay('2026-12-13', now)).toBe('i dag');
+    expect(formatDay('2026-12-12', now)).toBe('i går');
+    expect(formatDay('2026-12-10', now)).toBe('tor 10. dec');
+    expect(formatDay('garbage', now)).toBe('garbage');
+  });
+
+  it('caps the weekly progress at the goal', () => {
+    expect(weekProgress(3, 4)).toBe(0.75);
+    expect(weekProgress(5, 4)).toBe(1);
+    expect(weekProgress(2, 0)).toBe(0);
   });
 });
