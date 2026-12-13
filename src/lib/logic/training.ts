@@ -72,3 +72,38 @@ export function trainingStatusError(status: number): string | null {
   if (status === 404) return TRAINING_ERRORS.noData;
   return TRAINING_ERRORS.offline;
 }
+
+/** Data older than this is shown dimmed on the screen */
+export const TRAINING_STALE_MS = 30 * 60_000;
+
+/** "102,5 kg" – Danish decimal comma, at most one decimal */
+export function formatKg(kg: number): string {
+  return `${(Math.round(kg * 10) / 10).toLocaleString('da-DK', { maximumFractionDigits: 1 })} kg`;
+}
+
+/** "+2,5 kg" / "−5 kg" / "±0 kg" */
+export function formatKgChange(kg: number): string {
+  const v = Math.round(kg * 10) / 10;
+  if (v === 0) return '±0 kg';
+  return `${v > 0 ? '+' : '−'}${formatKg(Math.abs(v))}`;
+}
+
+const SHORT_DAYS = ['søn', 'man', 'tir', 'ons', 'tor', 'fre', 'lør'];
+const SHORT_MONTHS = ['jan', 'feb', 'mar', 'apr', 'maj', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'];
+
+/** "2026-12-12" → "i dag" / "i går" / "lør 12. dec" */
+export function formatDay(isoDate: string, now: Date): string {
+  const [y, m, d] = isoDate.split('-').map(Number);
+  const date = new Date(y, m - 1, d);
+  if (Number.isNaN(date.getTime())) return isoDate;
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const days = Math.round((today.getTime() - date.getTime()) / 86_400_000);
+  if (days === 0) return 'i dag';
+  if (days === 1) return 'i går';
+  return `${SHORT_DAYS[date.getDay()]} ${date.getDate()}. ${SHORT_MONTHS[date.getMonth()]}`;
+}
+
+/** Share of the weekly goal reached, 0–1 (no goal → 0) */
+export function weekProgress(workouts: number, goal: number): number {
+  return goal > 0 ? Math.min(1, workouts / goal) : 0;
+}
