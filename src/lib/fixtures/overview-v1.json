@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-13T20:00:00.000Z",
+  "week": { "workouts": 3, "goal": 4, "volumeKg": 18250, "minutes": 190 },
+  "streakWeeks": 6,
+  "lastWorkout": { "date": "2026-12-12", "title": "Push", "minutes": 62, "volumeKg": 7400 },
+  "keyLifts": [
+    { "name": "Bænkpres", "e1rmKg": 102.5, "change4wKg": 2.5 },
+    { "name": "Squat", "e1rmKg": 140, "change4wKg": null }
+  ],
+  "recentRecords": [{ "exercise": "Squat", "kg": 140, "reps": 3, "date": "2026-12-10" }]
+}
